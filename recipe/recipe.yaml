@@ -14,8 +14,8 @@ source:
       # without PyVista, matching the documented "no-op when unsupported" behaviour.
       # PyVista comes with the pytetwild-all output.
       - 0002-optional-pyvista-import.patch
-      # fTetWild forces the x86 only Linux64-gcc geogram platform, which passes -m64 and is
-      # rejected by the aarch64 compiler. Select the aarch64 platform there.
+      # fTetWild forces the x86 only Linux64-gcc geogram platform in two places, which passes -m64
+      # and is rejected by the aarch64 compiler. Select the aarch64 platform in both.
       - 0003-geogram-linux-aarch64-platform.patch
   # geogram, libigl and libigl-predicates are not packaged on conda-forge. They are vendored here
   # rather than left to CMake FetchContent so that the build needs no network access and every
