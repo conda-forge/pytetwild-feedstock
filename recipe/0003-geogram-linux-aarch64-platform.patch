@@ -1,0 +1,15 @@
+--- a/src/fTetWild/cmake/geogram.cmake
++++ b/src/fTetWild/cmake/geogram.cmake
+@@ -23,7 +23,11 @@
+ 		set(VORPALINE_PLATFORM Win-vs-generic CACHE STRING "" FORCE)
+ 		set(VORPALINE_BUILD_DYNAMIC false CACHE STRING "" FORCE)
+ 	elseif(${CMAKE_SYSTEM_NAME} MATCHES "Linux")
+-		set(VORPALINE_PLATFORM Linux64-gcc CACHE STRING "" FORCE)
++		if(CMAKE_SYSTEM_PROCESSOR MATCHES "aarch64|arm64")
++			set(VORPALINE_PLATFORM Linux64-gcc-aarch64 CACHE STRING "" FORCE)
++		else()
++			set(VORPALINE_PLATFORM Linux64-gcc CACHE STRING "" FORCE)
++		endif()
+ 		set(VORPALINE_BUILD_DYNAMIC false CACHE STRING "" FORCE)
+ 	elseif(${CMAKE_SYSTEM_NAME} MATCHES "Darwin")
+ 		set(VORPALINE_PLATFORM Darwin-clang CACHE STRING "" FORCE)
